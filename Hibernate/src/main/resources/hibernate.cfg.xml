@@ -1,0 +1,25 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+ "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+ "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- DB settings -->
+        <property name="hibernate.connection.driver_class">org.sqlite.JDBC</property>
+        <property name="hibernate.connection.url">jdbc:sqlite:employee.db</property>
+
+        <!-- ✅ Correct dialect (FIXED) -->
+        <property name="hibernate.dialect">
+            org.hibernate.community.dialect.SQLiteDialect
+        </property>
+
+        <!-- Optional -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- ⚠️ Mapping MUST come LAST -->
+        <mapping class="org.hb.pack.Employee"/>
+
+    </session-factory>
+</hibernate-configuration>
